@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+#    kubernetes.io/ingress.class: demo-log
+    nginx.ingress.kubernetes.io/enable-cors: 'true'
+    nginx.ingress.kubernetes.io/cors-allow-methods: 'POST, PUT, GET, OPTION'
+    nginx.ingress.kubernetes.io/cors-allow-origin: '*'
+  name: {{ .Values.microservice.name }}-ingress
+  namespace: {{ .Values.microservice.namespace }}
+spec:
+  ingressClassName: nginx
+  rules:
+    #- host: <Host> #si on achète un domain c'est ici qu'on le met
+    - http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: {{ .Values.microservice.name }}
+                port:
+                  number: 8081
