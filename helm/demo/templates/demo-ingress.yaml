@@ -1,11 +1,6 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  annotations:
-#    kubernetes.io/ingress.class: demo-log
-    nginx.ingress.kubernetes.io/enable-cors: 'true'
-    nginx.ingress.kubernetes.io/cors-allow-methods: 'POST, PUT, GET, OPTION'
-    nginx.ingress.kubernetes.io/cors-allow-origin: '*'
   name: {{ .Values.microservice.name }}-ingress
   namespace: {{ .Values.microservice.namespace }}
 spec:
@@ -20,4 +15,4 @@ spec:
               service:
                 name: {{ .Values.microservice.name }}
                 port:
-                  number: 8081
+                  number: {{ .Values.workload.port }}

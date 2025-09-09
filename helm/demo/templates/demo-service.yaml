@@ -5,11 +5,10 @@ metadata:
   namespace: {{ .Values.microservice.namespace }}
 
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app.kubernetes.io/instance: {{ .Values.microservice.name }}
   ports:
-    - port: 8081
-      targetPort: 8081
-      protocol: TCP
-      name: http
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30000
