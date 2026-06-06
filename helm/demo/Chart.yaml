@@ -1,4 +1,0 @@
-apiVersion: v2
-name: demo
-description: A helm chart for deployong he grade submission Api, a backend service for managing grade data.
-version: 1.0.3
